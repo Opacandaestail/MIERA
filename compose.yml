@@ -1,0 +1,7 @@
+services:
+  latex:
+    image: texlive/texlive:latest
+    working_dir: /workdir
+    volumes:
+      - .:/workdir:z
+    entrypoint: ["latexmk"]

@@ -1,0 +1,26 @@
+\documentclass[a4paper, table]{article}
+\input{General/Preamble} % Loads in the preamble 
+\input{General/Settings} % Loads in user defined settings
+\begin{document}
+
+% Inserts the front page
+\input{Chapters/0. Frontpage}
+\newpage
+
+% Generates a ToC without page number
+{\hypersetup{linkcolor=black} % Keeps the ToC black even with non-black linkcolor
+\tableofcontents\thispagestyle{empty}}
+\newpage
+
+\newpage
+\input{Chapters/1. Practica1/P1.tex}
+\newpage
+\input{Chapters/2. Practica2/P2.tex}
+\newpage
+\input{Chapters/3. Practica3/P3.tex}
+\newpage
+\input{Chapters/4. Practica4/P4.tex}
+\newpage
+\input{Chapters/5. Proyecto/Proyecto.tex}
+
+\end{document}
