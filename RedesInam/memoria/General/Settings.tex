@@ -1,22 +1,23 @@
 % Give your report a title
-\newcommand\reporttitle{Memoria de Prácticas y Proyecto de Curso}
+\newcommand\reporttitle{Memorias de Prácticas y Proyecto}
 
 % Insert course code, name, quartile number and year (or any other subtitle)
-\newcommand\reportsubtitle{Redes Inalámbricas de Sensores}
+\newcommand\reportsubtitle{Redes Inalámbricas y de Sensores
+}
 
 % Add your group number (for DBL) or any other text.
 \newcommand\groupnumber{
-\textbf{Máster en Ingeniería Electrónica, Robótica y Automática}
+\textbf{}
 }
 
 % Insert authors and student numbers here
-\newcommand\reportauthors{%
-      \shortstack[c]{\\ Javier Gil León \\ \\ Alfredo Zarazaga Montalbán}%
+\newcommand\reportauthors{
+Gil León & Javier \\
+Zarazaga Montalbán & Alfredo\\
 }
 
 % Add the name of your tutor (for DBL) or any other text.
 \newcommand\grouptutor{
-Tutor: Name Surname
 }
 
 % Date and location (default: current date and Eindhoven)
@@ -60,8 +61,8 @@ Sevilla, \today
 
 % Creates a beautiful header/footer
 \pagestyle{fancy}
-\lhead{\includegraphics[height = 20pt]{Figures/0. General/us-giraldillo.png}}
-\rhead{\reporttitle}
+\lhead{\includegraphics[height = 20pt]{figures/0. General/us-giraldillo.png}}
+\rhead{\parbox{10cm}{\raggedleft \reporttitle}}
 \renewcommand{\footrulewidth}{0.4pt}
 \cfoot{Page \thepage}
 

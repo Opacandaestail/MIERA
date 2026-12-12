@@ -12,15 +12,27 @@
 \tableofcontents\thispagestyle{empty}}
 \newpage
 
-\newpage
-\input{Chapters/1. Practica1/P1.tex}
-\newpage
-\input{Chapters/2. Practica2/P2.tex}
-\newpage
-\input{Chapters/3. Practica3/P3.tex}
-\newpage
-\input{Chapters/4. Practica4/P4.tex}
-\newpage
-\input{Chapters/5. Proyecto/Proyecto.tex}
+% contains inspiration for formatting tables, images, text citations etc.
+%\input{Chapters/Z. Template} % Feel free to remove / comment out
+%\newpage
+
+\include{Chapters/1. Practica1/P1}
+\clearpage
+
+\include{Chapters/2. Practica2/P2}
+\clearpage
+
+\include{Chapters/3. Practica3/P3}
+\clearpage
+
+\include{Chapters/4. Practica4/P4}
+\clearpage
+
+\include{Chapters/5. Proyecto/Proyecto}
+\clearpage
+
+% Creates the introduction, starting page numbering
+
+
 
 \end{document}
