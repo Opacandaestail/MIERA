@@ -1,0 +1,86 @@
+
+\subsection{Ejercicio 3: Parpadeo de leds}
+\label{subsec:P1-ej3-Parpadeo-de-leds}
+
+Una vez completados los ejercicios \ref{subsec:P1-ej1-Busqueda-de-ficheros} y 
+\ref{subsec:P1-ej2-Hello-World-Modificado}, se pide realizar el parpadeo de los dos LEDs
+del dispositivo mediante las siguientes instrucciones:
+
+\begin{itemize}
+    \item El LED 1 conmutará cada 2 segundos.
+    \item El LED 2 conmutará cada 3 segundos.
+\end{itemize}
+
+Para llevar ello a cabo se han diseñado tres procesos independientes. El primero de ellos 
+(código \ref{lst:P1-ej3-timer-process}) es el encargado de ejecutarse al inicio y, tras esperar
+5 segundos, ejecutar los procesos correspondientes a conmutar cada LED.
+
+
+\begin{lstlisting}[caption={Proceso timer\_process}, label={lst:P1-ej3-timer-process}]
+PROCESS_THREAD(timer_process, ev, data)
+{
+  static struct etimer timer;
+
+  PROCESS_BEGIN();
+    etimer_set(&timer, CLOCK_SECOND * 5);
+    PROCESS_WAIT_UNTIL(etimer_expired(&timer));
+
+    process_start(&parpadeo_1_process,data);
+    process_start(&parpadeo_2_process,data);
+    printf("Empieza\n");
+  PROCESS_END();
+}
+\end{lstlisting}
+
+Junto al proceso anterior se han diseñado los otros dos, encargados cada uno de conmutar un 
+LED a la frecuencia indicada. Estos procesos son los presentados en los códigos 
+\ref{lst:P1-ej3-parpadeo-1-process} y \ref{lst:P1-ej3-parpadeo-2-process}.
+
+
+\begin{lstlisting}[caption={Proceso parpadeo\_1\_process}, label={lst:P1-ej3-parpadeo-1-process}]
+    PROCESS_THREAD(parpadeo_1_process, ev, data)
+{
+    static struct etimer t1;
+
+	PROCESS_BEGIN();
+        etimer_set(&t1, CLOCK_SECOND * 2);
+        printf("Configurado LED1\n");
+        while(1){
+            PROCESS_WAIT_UNTIL(etimer_expired(&t1));
+            etimer_reset(&t1);
+            printf("Cambia LED1\n");
+            leds_toggle(LEDS_RED);
+        }
+	PROCESS_END();
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Proceso parpadeo\_2\_process}, label={lst:P1-ej3-parpadeo-2-process}]
+    PROCESS_THREAD(parpadeo_2_process, ev, data)
+{
+    static struct etimer t2;
+
+	PROCESS_BEGIN();
+        etimer_set(&t2, CLOCK_SECOND * 3);
+        printf("Configurado LED2\n");
+        while(1){
+            PROCESS_WAIT_UNTIL(etimer_expired(&t2));
+            etimer_reset(&t2);
+            printf("Cambia LED2\n");
+            leds_toggle(LEDS_LED2);
+        }
+	PROCESS_END();
+}
+\end{lstlisting}
+
+
+Tras lo anterior, se compila y carga el código en el dispositivo, proporcionando la 
+respuesta presentada en la figura \ref{fig:p1-ej3-blink}. En esta figura se observa 
+como el LED1 conmuta cada 2s mientras que el LED2 lo hace cada 3s.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.2\linewidth]{figures/1. Practica1/ej3/prueba-funcionamiento.png}
+    \caption{Prueba de funcionamiento del parpadeo de los LEDs}
+    \label{fig:p1-ej3-blink}
+\end{figure}

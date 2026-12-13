@@ -1,0 +1,48 @@
+
+\subsection{Ejercicio 4: Medida de la temperatura interna}
+\label{subsec:P1-ej4-medida-temperatura-interna}
+
+Para terminar esta práctica, se pide como último ejercicio realizar una medición de la 
+temperatura interna cada 3 segundos e imprimir por pantalla el valor leído en grados centígrados.
+
+\vspace{0.5cm}
+Al igual que en los ejercicios anteriores, se hace uso de procesos independientes para realizar
+cada tarea. Empezando por el proceso de temporización, este se basa en otro proceso equivalente
+a los presentados en los códigos \ref{lst:P1-ej2-timer-process} y \ref{lst:P1-ej3-timer-process},
+el cual es encargado de ejecutar el otro proceso cada 3s.
+
+\vspace{0.5cm}
+El segundo de los procesos (código \ref{lst:P1-ej4-read-temp}) se encarga de, cada vez que 
+es activado, leer la temperatura que proporciona el sensor y convertirla a grados Celsius
+para posteriormente enviarla por puerto serie.
+
+
+\begin{lstlisting}[caption={Proceso read\_temp}, label={lst:P1-ej4-read-temp}]
+   PROCESS_THREAD(read_temp,ev,data)
+{   
+    PROCESS_BEGIN();
+    
+        SENSORS_ACTIVATE(temperature_sensor);
+        int32_t temp = temperature_sensor.value(0);
+        SENSORS_DEACTIVATE(temperature_sensor);
+
+        int tint  = temp >> 2;
+        int tdec  = temp & (0x3);
+
+        printf("Temperature: %d.%d C\n",tint,tdec);
+
+    PROCESS_END();
+}
+\end{lstlisting}
+
+
+Y por último para esta práctica, se presenta en la figura \ref{fig:p1-ej4-temp} el correcto
+funcionamiento del código desarrollado, donde se lee la temperatura y se envía por puerto serie
+cada 3 segundos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/1. Practica1/ej4/prueba-funcionamiento.png}
+    \caption{Prueba de funcionamiento del sensado de la temperatura}
+    \label{fig:p1-ej4-temp}
+\end{figure}

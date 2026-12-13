@@ -41,25 +41,12 @@
 
 #include "contiki.h"
 #include "arch/platform/nrf52840/common/temperature-sensor.h"
+#include "sensors.h"
 #include "nrf_temp.h"
 
 #include <stdio.h> /* For printf() */
 /*---------------------------------------------------------------------------*/
 
-static int
-value(void)
-{
-  int32_t volatile temp;
-
-  NRF_TEMP->TASKS_START = 1;
-  /* nRF52832 datasheet: one temperature measurement takes typically 36 us */
-  RTIMER_BUSYWAIT_UNTIL(NRF_TEMP->EVENTS_DATARDY, RTIMER_SECOND * 72 / 1000000);
-  NRF_TEMP->EVENTS_DATARDY = 0;
-  temp = nrf_temp_read();
-  NRF_TEMP->TASKS_STOP = 1;
-
-  return temp;
-}
 
 PROCESS(read_temp, "Read Temperature Process");
 PROCESS(timer_process, "Timer Process");
@@ -75,13 +62,12 @@ PROCESS_THREAD(timer_process, ev, data)
 
   process_start(&read_temp,data);
 
-  //nrf_temp_init();
 
   while(1){
 
-	PROCESS_WAIT_UNTIL(etimer_expired(&timer));
-	etimer_reset(&timer);
-	process_start(&read_temp,data);
+        PROCESS_WAIT_UNTIL(etimer_expired(&timer));
+        etimer_reset(&timer);
+        process_start(&read_temp,data);
   }
 
   PROCESS_END();
@@ -89,20 +75,21 @@ PROCESS_THREAD(timer_process, ev, data)
 
 PROCESS_THREAD(read_temp,ev,data)
 {   
-	PROCESS_BEGIN();
+        PROCESS_BEGIN();
+    
+    SENSORS_ACTIVATE(temperature_sensor);
+    int32_t temp = temperature_sensor.value(0);
+    SENSORS_DEACTIVATE(temperature_sensor);
 
-	int t = value();
 
-	int tint = t >> 2;
+    int tint  = temp >> 2;
+    int tdec  = temp & (0x3);
 
-	int dec = t & (0x3);
 
-	printf("%d,%d ºC\n",tint,dec);
 
-	process_exit(&read_temp);
-	
-	PROCESS_END();
+    printf("Temperature: %d.%d C\n",tint,tdec);
+
+        PROCESS_END();
   
 }
 
-/*---------------------------------------------------------------------------*/

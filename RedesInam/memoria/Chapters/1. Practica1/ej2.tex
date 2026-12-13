@@ -1,0 +1,60 @@
+\subsection{Ejercicio 2: Hello World modificado}
+\label{subsec:P1-ej2-Hello-World-Modificado}
+
+El segundo de los ejercicios se basa en tomar un programa encargado de imprimir de forma
+continua el mensaje ``Hello World'' y modificarlo de tal forma que se divida 
+en dos procesos que comiencen a la vez. 
+
+\vspace{0.5cm}
+El primero de los procesos (código \ref{lst:P1-ej2-hello-world-process}) es el encargado de 
+imprimir la secuencia ``Hello World'', así como de un contador incremental de 0 a 20. Este 
+proceso, una vez imprime el mensaje, es detenido y queda a la espera de que el otro proceso 
+reanude su ejecución.
+
+\begin{lstlisting}[caption={Proceso hello\_world\_process}, label={lst:P1-ej2-hello-world-process}]
+ PROCESS_THREAD(hello_world_process, ev, data)
+{
+  PROCESS_BEGIN();
+  static int cont = 0;
+  while(1){
+    printf("Hello, world (number %d)\n", cont);
+    cont = cont + 1;
+    if(cont > 20) cont = 0;
+    PROCESS_YIELD();
+  }
+  PROCESS_END();
+}
+\end{lstlisting}
+
+Mientras tanto, el segundo proceso (código \ref{lst:P1-ej2-timer-process}) se encarga de mantener 
+en ejecución un temporizador cuyo periodo son 5 segundos. Cuando este temporizador termina, se 
+produce un \textit{poll} al proceso anterior (código \ref{lst:P1-ej2-hello-world-process}) para
+que se ejecute de nuevo, reiniciando además el temporizador para volver a empezar.
+
+\begin{lstlisting}[caption={Proceso timer\_process}, label={lst:P1-ej2-timer-process}]
+PROCESS_THREAD(timer_process, ev, data)
+{
+	static struct etimer timer;
+	PROCESS_BEGIN();
+	etimer_set(&timer, CLOCK_SECOND * 5);
+
+	while(1){
+    	PROCESS_WAIT_EVENT_UNTIL(etimer_expired(&timer));
+    	etimer_reset(&timer);
+        process_poll(&hello_world_process);
+	}
+	PROCESS_END();
+}
+\end{lstlisting}
+
+Tras compilar y cargar este código en el microcontrolador, se presenta una prueba de su 
+funcionamiento en la figura \ref{fig:p1-ej2-hello-world-modificado}, donde se observa como
+se envía un mensaje nuevo cada 5 segundos seguido del valor correspondiente del contador 
+incremental.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/1. Practica1/ej2/prueba-funcionamiento.png}
+    \caption{Prueba de funcionamiento de hello-world-modificado}
+    \label{fig:p1-ej2-hello-world-modificado}
+\end{figure}

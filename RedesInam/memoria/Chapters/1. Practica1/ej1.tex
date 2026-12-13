@@ -1,0 +1,41 @@
+
+\subsection{Ejercicio 1: Búsqueda de ficheros de la plataforma nRF52840}
+\label{subsec:P1-ej1-Busqueda-de-ficheros}
+
+Para el primer ejercicio que se presenta en esta práctica se propone realizar la búsqueda de los 
+drivers de cada uno de los chips que componen la placa utilizada. 
+
+\begin{table}[ht]
+\rowcolors{2}{Tue-red!10}{white}
+\centering
+\caption{Ruta a los ficheros de los drivers}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\color{Tue-red}\textbf{Chip} & \color{Tue-red}\textbf{Ruta al fichero}\\
+\midrule
+Microcontrolador &
+$\sim$/contiki-ng/arch/cpu/nrf52840/dev/uart0.c \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/dev/uart0.h \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/dev/watchdog.c \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/dev/gpio-hal-arch.c \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/dev/gpio-hal-arch.h \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/clock.c \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/rtimer-arch.c \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/rtimer-arch.h \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/int-master.c \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/slip-arch.c \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/nrf52840-conf.h \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/lpm.h \newline
+$\sim$/contiki-ng/arch/cpu/nrf52840/dbg.c \\
+Transceiver radio & $\sim$/contiki-ng/arch/cpu/nrf52840/rf/nrf52840-ieee.c \\
+Almacenamiento externo &
+$\sim$/contiki-ng/arch/dev/storage/ext-flash/ext-flash.c \newline
+$\sim$/contiki-ng/arch/dev/storage/ext-flash/ext-flash.h \\
+Almacenamiento interno &
+$\sim$/contiki-ng/arch/dev/storage/disk/mmc/mmc-arch.h \newline
+$\sim$/contiki-ng/arch/dev/storage/disk/mmc/mmc.c \newline
+$\sim$/contiki-ng/arch/dev/storage/disk/mmc/mmc.h \\
+\bottomrule
+\end{tabularx}
+\label{table:P1-ej1-busqueda-de-ficheros}
+\end{table}
