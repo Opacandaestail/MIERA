@@ -1,59 +1,122 @@
+\section{Introducción}
+\section{Cálculos teóricos}
+
+Despreciando las pérdidas de transmisión, las ecuaciones básicas que definien la velocidad de propagación y la
+impedancia característica de una línea de transmisión son:
+
+\begin{equation}
+    v_p = \frac{1}{\sqrt{LC}}
+\end{equation}
+
+\begin{equation}
+    Z_0 = \sqrt{\frac{L}{C}}
+\end{equation}
+
+Tanto la velocidad de propagación como la impedancia característica se pueden 
+medir de forma experimental, siendo sus valores los siguientes:
+
+\begin{table}[ht]
+\rowcolors{2}{Tue-red!10}{white}
+\centering
+\caption{Valores de los parámetros característicos}
+\begin{tabular}{cc}
+\toprule
+\color{Tue-red}\textbf{Parámetro} & \color{Tue-red}\textbf{Valor}\\
+\midrule
+$v_p$ & $2 \cdot 10^8$ m/s \\
+$Z_0$ & $68\ \Omega$ \\
+\bottomrule
+\end{tabular}
+\label{table:parametros}
+\end{table}
+
+Despejando, de las ecuaciones anteriores, se pueden obtener los parámetros L y C:
+
+\begin{table}[ht]
+\rowcolors{2}{Tue-red!10}{white}
+\centering
+\caption{Valores de los parámetros de la línea}
+\begin{tabular}{cc}
+\toprule
+\color{Tue-red}\textbf{Parámetro} & \color{Tue-red}\textbf{Valor}\\
+\midrule
+L & $340$ nH \\
+C & $73.5$ pF \\
+\bottomrule
+\end{tabular}
+\label{table:parametrosLC}
+\end{table}
+
+\section{Modelo de simulación}
+
+Con los parámetros calculados, se construye el modelo de simulación de la
+siguiente forma:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/circuito.jpg}
+    \caption{Modelo de simulación en MicroCAP}
+    \label{fig:circuito-microcap}
+\end{figure}
+
+
+\section{Resultados en simulación vs Resultados experimentales}
+
+Por último, con el modelo de microcap construido, se realizan todas las simulaciones pedidas 
+por el encunciado y se comparan con los resultados reales obtenidos en un 
+osciloscopio, siendo esta comparación la presentada en las siguientes figuras:
+
 \begin{figure}[H]
     \centering
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/68ohm.pdf}
-        \caption{Resultado en simulación de 68 $\Omega$}
     \end{subfigure}
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/69.jpeg}
-        \caption{Resultado experimental de 69 $\Omega$}
     \end{subfigure}
+    \caption{RL = 68 $\Omega$}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/50ohm.pdf}
-        \caption{Resultado en simulación de 50 $\Omega$}
     \end{subfigure}
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/56.jpeg}
-        \caption{Resultado experimental de 56 $\Omega$}
     \end{subfigure}
+    \caption{ RL = 56 $\Omega$}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/100ohm.pdf}
-        \caption{Resultado en simulación de 100 $\Omega$}
     \end{subfigure}
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/100.jpeg}
-        \caption{Resultado experimental de 100 $\Omega$}
     \end{subfigure}
+    \caption{RL = 100 $\Omega$}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/0ohm.pdf}
-        \caption{Resultado en simulación de un cortocircuito}
     \end{subfigure}
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/0.jpeg}
-        \caption{Resultado experimental de un cortocircuito}
     \end{subfigure}
+    \caption{ RL = 0 $\Omega$}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/OLohm.pdf}
-        \caption{Resultado en simulación de un circuito abierto}
     \end{subfigure}
     \begin{subfigure}[c]{0.45\linewidth}
         \includegraphics[width = \linewidth]{figures/OL.jpeg}
-        \caption{Resultado experimental de un circuito abierto}
     \end{subfigure}
+    \caption{Circuito Abierto}
 \end{figure}
