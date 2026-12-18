@@ -1,2 +1,73 @@
 \subsection{Ejercicio 1: Medida de temperatura y representación gráfica en Prometheus y Grafana}
 \label{subsec:P4-ej1}
+
+Para este ejercicio se pide realizar la representación de la temperatura medida (en grados Farenheit) 
+tanto en Prometheus como en Grafana. Para medir la temperatura y envíarla por puerto serie 
+se reutilizará el código \todo{referencia} desarrollado en el apartado 
+\todo{referencia}, modificado de tal forma que envíe la temperatura cada
+2 segundos. Por tanto, por el puerto serie se observa el resultado presentado en la figura 
+\ref{fig:p4-ej1-prueba-funcionamiento}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/4. Practica4/ej1/prueba-funcionamiento.png}
+    \caption{Prueba de funcionamiento de temperatura cada 2 segundos}
+    \label{fig:p4-ej1-prueba-funcionamiento}
+\end{figure}
+
+
+Tras esto es necesario publicar y suscribirse a un topic nuevo llamado ``Temp\_F'' para poder 
+pasar la información de un servicio a otro, por lo que para ello se procede a modificar tanto la 
+función \textbf{on\_connect} proporcionada para crear un ese nuevo topic y suscribirse a él 
+(ver código \ref{lst:P4-ej1-subscripcion-topic-TempF}) como el bucle principal para poder 
+publicar la información (ver código \ref{lst:P4-ej1-publicacion-topic-TempF}). Una vez hecho el 
+cambio basta con reconstruir el contenedor de Docker para que se actualicen.
+
+
+\begin{lstlisting}[caption={Suscripción al topic Temp\_F}, label={lst:P4-ej1-subscripcion-topic-TempF}]
+def on_connect(client, userdata, flags, rc, properties=None):
+    LOG.info(" Connected with result code: %s", rc)
+    client.subscribe("Temp_F")
+
+    if rc != mqtt.CONNACK_ACCEPTED:
+        LOG.error("[ERROR]: MQTT %s", rc)
+\end{lstlisting}
+
+
+\begin{lstlisting}[caption={Publicación en el topic Temp\_F}, label={lst:P4-ej1-publicacion-topic-TempF}]
+    while True:
+    line = ser.readline()
+    LOG.debug("Serial Data: %s", str(line, 'ascii').rstrip())
+
+    ser_temp=float(line.rstrip())
+    print("Temp: %s (degree F)", str(ser_temp))
+    #LOG.debug(str(ser_temp))  
+    client.publish(topic="Temp_F", payload=ser_temp, qos=0, retain=False)
+\end{lstlisting}
+
+
+En cuanto a los resultados en Prometheus, se puede acceder a la dirección http://localhost:9090, donde
+se encuentra publicando su servicio y se puede hacer ``query'' del Gauge donde se está guardando. 
+Al pasar a representación gráfica se obtiene el resultado presentado en la figura 
+\ref{fig:p4-ej1-prometheus}.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/4. Practica4/ej1/funcionamiento-prometheus}
+    \caption{Representación en Prometheus}
+    \label{fig:p4-ej1-prometheus}
+\end{figure}
+
+Por último, se puede tomar prometheus como fuente de datos para representar los datos en 
+grafana, dando como resultado la figura \ref{fig:p4-ej1-grafana}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/4. Practica4/ej1/funcionamiento-grafana}
+    \caption{Representación en Grafana}
+    \label{fig:p4-ej1-grafana}
+\end{figure}
