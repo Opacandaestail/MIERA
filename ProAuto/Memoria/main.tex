@@ -7,18 +7,42 @@
 \input{Chapters/0. Frontpage}
 \newpage
 
-% Generates a ToC without page number
-{\hypersetup{linkcolor=black} % Keeps the ToC black even with non-black linkcolor
-\tableofcontents\thispagestyle{empty}}
+
+% Indice completo
+\begingroup
+  \hypersetup{linkcolor=black}
+  \renewcommand{\contentsname}{Índice abreviado}
+  \etocsetnexttocdepth{subsection}
+  \tableofcontents
+\endgroup
+
 \newpage
 
+% Indice completo
+\begingroup
+  \hypersetup{linkcolor=black}
+  \renewcommand{\contentsname}{Índice}
+  \etocsetnexttocdepth{subsubsection} % o subsubsection
+  \tableofcontents
+  \thispagestyle{empty}
+\endgroup
+
+\newpage
+
+\newpage
 % contains inspiration for formatting tables, images, text citations etc.
 %\input{Chapters/Z. Template} % Feel free to remove / comment out
 %\newpage
 
-\input{Chapters/Intro.tex}
+
+\include{Chapters/1. Introduccion/1. Introduccion}
 \clearpage
 
+\include{Chapters/2. Documentos Ejecutivos/2. Documentos Ejecutivos}
+\clearpage
+
+\include{Chapters/3. Anexos/anexos}
+\clearpage
 
 % Creates the introduction, starting page numbering
 

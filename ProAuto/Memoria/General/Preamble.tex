@@ -25,15 +25,24 @@
 \usepackage{microtype} % Slightly loosens margin restrictions for nicer spacing  
 \usepackage{titlesec} % Used to create custom section and subsection titles
 \usepackage{titletoc} % Used to create a custom ToC
-\usepackage{appendix} % Any chapter after \appendix is given a letter as index
+\usepackage[toc,page,title,titletoc]{appendix} % Any chapter after \appendix is given a letter as index
 \usepackage{fancyhdr} % Adds customization for headers and footers
 \usepackage[shortlabels]{enumitem} % Adds additional customization for itemize. 
+\usepackage{etoc}
+
+\setcounter{tocdepth}{3}
 
 \usepackage{hyperref} % Allows links and makes references and the ToC clickable
 \usepackage[noabbrev, capitalise]{cleveref} % Easier referencing using \cref{<label>} instead of \ref{}
 \usepackage{listings}
 \usepackage{color}
 \usepackage{minted}
+
+\addto\captionsspanish{%
+  \renewcommand{\appendixname}{Anexo}%
+}
+\renewcommand{\appendixtocname}{Anexos}
+\renewcommand{\appendixpagename}{Anexos}
 
 \definecolor{dkgreen}{rgb}{0,0.6,0}
 \definecolor{gray}{rgb}{0.5,0.5,0.5}
