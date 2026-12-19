@@ -2,17 +2,92 @@
 \label{subsec: SubSec:14}
 
 
-\subsubsection{Equipos de automatización}
+\subsubsection{Equipos de potencia en campo (actuadores)}
 \label{subsubsec: SubSubSec141}
 
-\subsubsection{Fuente de periferia}
+\begin{table}[H]
+\centering
+\rowcolors{2}{Tue-red!10}{white}
+\caption{Equipos de potencia en campo}
+\label{tab:ejemplo}
+\begin{tabularx}{\textwidth}{C{2.6cm} C{2.2cm} C{2.4cm} Z C{1.6cm}}
+\toprule
+\textcolor{Tue-red}{\textbf{Dispositivo}} &
+\textcolor{Tue-red}{\textbf{Fabricante}} &
+\textcolor{Tue-red}{\textbf{Modelo/ref}} &
+\textcolor{Tue-red}{\textbf{Características}} &
+\textcolor{Tue-red}{\textbf{N$^{\circ}$ unidades}} \\
+\midrule
+Bomba centrífuga   & Groundfos  & CR 15-6 (96501897) & 3$\times$380--415D~V~AC (50~Hz), 5.5~kW, 11~A & 1 \\
+Motor del agitador & INNOMOTICS & SIMOTICS GP & 3$\times$230/400V~AC (50~Hz), 1.1~kW, 4 polos, 2.5/4.33~A, 1500 rpm & 1 \\
+Resistencia de calentamiento & BrotoTermic & T011 & 230V~AC, 3~kW & 1 \\
+Manta de calentamiento & HORTOSOL & B00QA5Z2ES & 220-240V~AC (50~Hz), 40W & 1 \\
+Bomba dosificadora & Prominent & GMXa 1009 & 100-230V~AC (50~Hz), 10~bar, 6.6~l/h & 1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsubsection{Equipos de actuadores en campo (baja potencia)}
 \label{subsubsec: SubSubSec142}
 
-\subsubsection{Entradas a PLC (señales)}
+
+\begin{table}[H]
+\centering
+\rowcolors{2}{Tue-red!10}{white}
+\caption{Equipos de actuadores en campo}
+\label{tab:ejemplo}
+\begin{tabularx}{\textwidth}{C{2.6cm} C{2.2cm} C{2.4cm} Z C{1.6cm}}
+\toprule
+\textcolor{Tue-red}{\textbf{Dispositivo}} &
+\textcolor{Tue-red}{\textbf{Fabricante}} &
+\textcolor{Tue-red}{\textbf{Modelo/ref}} &
+\textcolor{Tue-red}{\textbf{Características}} &
+\textcolor{Tue-red}{\textbf{N$^{\circ}$ unidades}} \\
+\midrule
+Célula Peltier & Tark Thermal Solutions & SDA-130-24-02-00-00 & 24V~DC, Qc $\leq$ 130W & 1 \\
+Válvula Todo/Nada & burkert & Tipo 6213 & $\Delta$p mínima para apertura, 24VDC, DN~10 & 4 \\
+Actuador válvula bola & valpes & ER PLUS 10-20-35-60-100Nm & 24V, 4--20mA & 1 \\
+Válvula solenoide & burkert & Tipo 6013 & 2/2, NC, 24VDC, ATEX II 2G Ex mb II T4 Gb & 1 \\ 
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Sensores en campo}
 \label{subsubsec: SubSubSec143}
+
+\begin{table}[H]
+\centering
+\rowcolors{2}{Tue-red!10}{white}
+\caption{Sensores en campo}
+\label{tab:ejemplo}
+\begin{tabularx}{\textwidth}{C{2.6cm} C{2.2cm} C{2.4cm} Z C{1.6cm}}
+\toprule
+\textcolor{Tue-red}{\textbf{Dispositivo}} &
+\textcolor{Tue-red}{\textbf{Fabricante}} &
+\textcolor{Tue-red}{\textbf{Modelo/ref}} &
+\textcolor{Tue-red}{\textbf{Características}} &
+\textcolor{Tue-red}{\textbf{N$^{\circ}$ unidades}} \\
+\midrule
+Termopar tipo J & RS & FAA-GSJ-4.5-150-2.0-C4-T & Desde -60$^{\circ}$C hasta +350$^{\circ}C$ & 2 \\
+Pt100 de inmersión + transmisor & WIKA & TR10-C & Desde -196$^{\circ}$C hasta +600$^{\circ}C$, vaina roscada, 4-20mA salida & 1 \\
+Termpoar tipo J (ATEX) & WIKA & TC10-B &  Desde -196$^{\circ}$C hasta +600$^{\circ}C$, Zonas 0, 1 y 2 & 1 \\
+Sensor pH & Endress + Hauser & CPS11E & Tecnología Memosens 2.0 & 1 \\
+Transmisor Sensor pH & Endress + Hauser & CM42  & 4-20mA & 1 \\
+Sensor Inductivo & ifm & IGS204 & PNP, NA, S = 8mm, M18, 10--30VDC, IP67 & 1 \\
+Sensor Capacitivo & ifm & KI5082 & PNP/NPN, NA/NC, S = 20mm, M30, 10-36VDC, IP65/IP67 & 3 \\
+Sensor de presión & WIKA & A-10 & 0-10 bar, salida 4-20mA & 1 \\
+Presostato & Danfoss & KPI 35 / 060-121766 & ajuste desde -0.2 hasta 8 bar. & 1 \\  
+
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsubsection{Salidas del PLC (señales)}
 \label{subsubsec: SubSubSec144}
+
+\paragraph{Preactuadores, adaptadores y convertidores}
+\label{paragraph: Paragraph1441}
 
 \subsubsection{Buses y HMI}
 \label{subsubsec: SubSubSec145}

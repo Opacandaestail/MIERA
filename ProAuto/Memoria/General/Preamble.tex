@@ -30,6 +30,10 @@
 \usepackage[shortlabels]{enumitem} % Adds additional customization for itemize. 
 \usepackage{etoc}
 
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
 \setcounter{tocdepth}{3}
 
 \usepackage{hyperref} % Allows links and makes references and the ToC clickable
