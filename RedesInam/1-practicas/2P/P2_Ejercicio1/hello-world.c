@@ -41,6 +41,7 @@
 #include "dev/leds.h"
 
 #include <stdio.h> /* For printf() */
+
 /*---------------------------------------------------------------------------*/
 PROCESS(parpadeo_1_process, "Parpadeo 1 Process");
 PROCESS(parpadeo_2_process, "Parpadeo 2 Process");
@@ -61,14 +62,14 @@ PROCESS_THREAD(timer_process, ev, data)
 	while(1){
 
   	PROCESS_WAIT_UNTIL(etimer_expired(&timer));
-	printf("%d Segundos\n",t);
+	printf("\n%d Segundos",t);
 	
 
-	if(t ==5){
+	if(t ==3){
   		process_start(&parpadeo_1_process,data);
   		process_start(&parpadeo_2_process,data);
 
-  		printf("Empieza\n");
+  		printf(": Empieza.");
 	}
 	t +=1;
 	etimer_reset(&timer);
@@ -84,12 +85,12 @@ PROCESS_THREAD(parpadeo_1_process, ev, data)
 
 	etimer_set(&t1, CLOCK_SECOND * 2);
 
-	printf("Configurado LED Verde\n");
+	printf(" Configurado LED Verde. ");
 
 	while(1){
 		PROCESS_WAIT_UNTIL(etimer_expired(&t1));
 		etimer_reset(&t1);
-		printf("Cambia LED Verde\n");
+		printf(" Cambia LED Verde.");
 		leds_toggle(LEDS_GREEN);
 
 	}
@@ -105,12 +106,12 @@ PROCESS_THREAD(parpadeo_2_process, ev, data)
 
 	etimer_set(&t2, CLOCK_SECOND * 4);
 
-	printf("Configurado LED Amarillo\n");
+	printf(" Configurado LED Amarillo.");
 
 	while(1){
 		PROCESS_WAIT_UNTIL(etimer_expired(&t2));
 		etimer_reset(&t2);
-		printf("Cambia LED Amarillo\n");
+		printf(" Cambia LED Amarillo.");
 		leds_toggle(LEDS_YELLOW);
 
 

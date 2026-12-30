@@ -1,2 +1,25 @@
 \subsection{Ejercicio 1: Parpadeo de LEDs}
 \label{subsec:P2-ej1-parpadeo-de-leds}
+
+Para este ejercicio, retomaremos el trabajo realizado en ~\ref{subsec:P1-ej3-Parpadeo-de-leds}, reusando los códigos ~\ref{lst:P1-ej3-parpadeo-1-process} y ~\ref{lst:P1-ej3-parpadeo-2-process} para implementarlos en el simulador del nodo Z1 de Zolertia.
+
+\vspace{1mm}
+
+Para ajustarnos al enunciado, en la primera tarea cambiaremos la macro \textit{LEDS\_RED} por \textit{LEDS\_GREEN}, y en la segunda, \textit{LEDS\_LED2} por \textit{LEDS\_YELLOW}. 
+
+\vspace{1mm}
+
+Actualizaremos, además, la tasa de refresco de cada uno de los procesos para que se actualicen cada 2 y 4 segundos respectivamente, siendo el inicio de ambos procesos a los 3 segundos de comenzar.
+
+\vspace{1mm}
+
+Finalmente, añadiremos un contador de tiempo para corroborar que el programa cumple con el funcionamiento requerido, y al ejecutarlo, podemos ver el funcionamiento en la figura \ref{fig: P2-Ej1}.
+
+Para la recreación de estos resultados, es necesario incluir la carpeta ``P2\_Ejercicio1'' en el directorio ``examples'' de nuestra máquina.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = \linewidth]{figures/2. Practica2/ej1/Funcionamiento.png}
+    \caption{Funcionamiento del programa en el simulador MSPSIM}
+    \label{fig: P2-Ej1}
+\end{figure}

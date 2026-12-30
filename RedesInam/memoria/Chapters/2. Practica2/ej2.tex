@@ -1,2 +1,31 @@
 \subsection{Ejercicio 2: Creación de una red}
 \label{subsec:P2-ej2-creacion-de-una-red}
+
+Para el segundo ejercicio, recrearemos el ejemplo de RPL presentado en la práctica. En primer lugar, situaremos los nodos tal cómo se propone en el enunciado [Fig. ~\ref{fig: p2-ej2-1}]. Esta simulación es recreable, con el archivo de simulación para ``Cooja'', titulado ``P2\_ej2.csc''.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 0.4\linewidth]{figures/2. Practica2/ej2/Red.png}
+    \caption{Disposición de la red}
+    \label{fig: p2-ej2-1}
+\end{figure}
+
+Si ejecutamos la simulación, podemos observar como todos los nodos consiguen conexión con el border-router, el cuál les asigna su dirección [Fig. ~\ref{fig: p2-ej2-2}].
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 0.8\linewidth]{figures/2. Practica2/ej2/ConexionEntreNodos.png}
+    \caption{Conexión entre los nodos}
+    \label{fig: p2-ej2-2}
+\end{figure}
+
+Si abrimos el socket del servidor, y nos conectamos desde el navegador de nuestra máquina virtual, podemos observar que el border-router tiene conexión con todos los nodos, pero sólo tiene como vecino el nodo 3 [Fig. ~\ref{fig: p2-ej2-3}].
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = 0.9\linewidth]{figures/2. Practica2/ej2/ImagenDesdeWeb-v0.png}
+    \caption{Imagen desde web}
+    \label{fig: p2-ej2-3}
+\end{figure}
+
+Para comprender el comportamiento entre nodos, recurriremos los códigos fuente proporcionados por el ejemplo.
